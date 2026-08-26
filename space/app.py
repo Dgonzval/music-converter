@@ -21,9 +21,11 @@ CUSTOM_CSS = """
 }
 
 .gradio-container {
-  max-width: 820px !important;
+  max-width: 1080px !important;
+  width: 95% !important;
   margin: 0 auto !important;
   font-family: 'Inter', system-ui, sans-serif !important;
+  padding: 0 1.25rem !important;
 }
 
 /* Fondo con gradiente animado */
@@ -68,7 +70,7 @@ CUSTOM_CSS = """
 .hero p {
   color: var(--text-muted);
   font-size: 1rem;
-  max-width: 480px;
+  max-width: 640px;
   margin: 0 auto;
   line-height: 1.6;
 }
@@ -196,10 +198,39 @@ CUSTOM_CSS = """
 }
 
 /* Resultado descarga */
-.result-file .file-preview {
+.result-row {
+  width: 100% !important;
+  gap: 0.75rem !important;
+}
+.result-file,
+.result-file .block,
+.result-file .wrap {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.result-file .file-preview,
+.panel-card .file-preview {
   border-radius: 12px !important;
   border: 1px solid var(--border) !important;
   background: rgba(52, 211, 153, 0.08) !important;
+  width: 100% !important;
+}
+.panel-card .file-name,
+.result-file .file-name,
+.panel-card .file-preview span,
+.result-file .file-preview span {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  max-width: 100% !important;
+  line-height: 1.4 !important;
+}
+.status-box {
+  width: 100% !important;
+}
+.status-box textarea {
+  min-height: 2.75rem !important;
 }
 
 /* Footer */
@@ -312,9 +343,9 @@ def _panel_convertir():
         elem_classes=["format-chips"],
     )
     btn = gr.Button("Convertir audio", variant="primary", elem_classes=["primary-btn"])
-    with gr.Row():
-        estado = gr.Textbox(label="Estado", interactive=False, elem_classes=["status-box"], scale=2)
-        salida = gr.File(label="Descargar", elem_classes=["result-file"], scale=1)
+    with gr.Column(elem_classes=["result-row"]):
+        estado = gr.Textbox(label="Estado", interactive=False, elem_classes=["status-box"])
+        salida = gr.File(label="Descargar resultado", elem_classes=["result-file"])
     btn.click(
         _convertir_archivo,
         [archivo, formato],
@@ -340,9 +371,9 @@ def _panel_video():
         elem_classes=["format-chips"],
     )
     btn = gr.Button("Extraer audio", variant="primary", elem_classes=["primary-btn"])
-    with gr.Row():
-        estado = gr.Textbox(label="Estado", interactive=False, elem_classes=["status-box"], scale=2)
-        salida = gr.File(label="Descargar", elem_classes=["result-file"], scale=1)
+    with gr.Column(elem_classes=["result-row"]):
+        estado = gr.Textbox(label="Estado", interactive=False, elem_classes=["status-box"])
+        salida = gr.File(label="Descargar resultado", elem_classes=["result-file"])
     btn.click(
         _convertir_archivo,
         [archivo, formato],
@@ -368,9 +399,9 @@ def _panel_youtube():
         elem_classes=["format-chips"],
     )
     btn = gr.Button("Descargar audio", variant="primary", elem_classes=["primary-btn"])
-    with gr.Row():
-        estado = gr.Textbox(label="Estado", interactive=False, elem_classes=["status-box"], scale=2)
-        salida = gr.File(label="Descargar", elem_classes=["result-file"], scale=1)
+    with gr.Column(elem_classes=["result-row"]):
+        estado = gr.Textbox(label="Estado", interactive=False, elem_classes=["status-box"])
+        salida = gr.File(label="Descargar resultado", elem_classes=["result-file"])
     btn.click(
         _descargar_youtube,
         [url, formato],
