@@ -1,10 +1,12 @@
 from pathlib import Path
 
 import gradio as gr
+import spaces
 
 from core import convertir, descargar_audio_youtube, ffmpeg_path, nuevo_job
 
 
+@spaces.GPU(duration=120)
 def _convertir_archivo(archivo: str | None, formato: str) -> tuple[str | None, str]:
     if not archivo:
         return None, "Sube un archivo primero."
@@ -21,6 +23,7 @@ def _convertir_archivo(archivo: str | None, formato: str) -> tuple[str | None, s
     return str(destino), f"Conversión completada ({formato.upper()})."
 
 
+@spaces.GPU(duration=180)
 def _descargar_youtube(url: str, formato: str) -> tuple[str | None, str]:
     url = (url or "").strip()
     if not url:
