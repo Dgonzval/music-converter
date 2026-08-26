@@ -1,0 +1,3 @@
+pydub
+yt-dlp
+flask

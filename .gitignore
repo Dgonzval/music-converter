@@ -1,0 +1,15 @@
+# Entorno virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Archivos generados por la app (subidas y descargas convertidas)
+storage/
+
+# Audios de prueba locales (no forman parte del código de la app)
+ejemplos/
+
+# Logs
+*.log

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertidor de Audio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="material-symbols-outlined logo-icon">graphic_eq</span>
+  <h1>Convertidor de Audio</h1>
+</header>
+
+<main class="container">
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="convertir" role="tab" aria-selected="true">
+      <span class="material-symbols-outlined">sync</span>
+      Convertir audio
+    </button>
+    <button class="tab" data-tab="extraer" role="tab" aria-selected="false">
+      <span class="material-symbols-outlined">movie</span>
+      Extraer de video
+    </button>
+    <button class="tab" data-tab="youtube" role="tab" aria-selected="false">
+      <span class="material-symbols-outlined">smart_display</span>
+      YouTube
+    </button>
+  </nav>
+
+  <!-- Panel: Convertir audio -->
+  <section class="panel active" id="panel-convertir">
+    <p class="panel-desc">Sube un archivo de audio (MP3, WAV, M4A, AAC, FLAC, OGG, WMA...) y conviértelo al formato que necesites.</p>
+
+    <div class="dropzone" data-target="convertir">
+      <span class="material-symbols-outlined dropzone-icon">cloud_upload</span>
+      <p class="dropzone-text">Arrastra un archivo aquí o <span class="link">selecciona uno</span></p>
+      <input type="file" id="file-convertir" hidden accept=".mp3,.wav,.m4a,.aac,.flac,.ogg,.wma,.opus,.aiff">
+    </div>
+    <div class="file-info" id="file-info-convertir" hidden>
+      <span class="material-symbols-outlined">description</span>
+      <span class="file-name"></span>
+      <span class="file-size"></span>
+      <button class="remove-file" aria-label="Quitar archivo">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="formatos" data-group="convertir">
+      <button class="chip selected" data-formato="mp3">MP3</button>
+      <button class="chip" data-formato="wav">WAV</button>
+      <button class="chip" data-formato="mp4">MP4</button>
+    </div>
+
+    <button class="btn-primary" id="btn-convertir" disabled>Convertir</button>
+    <div class="resultado" id="resultado-convertir"></div>
+  </section>
+
+  <!-- Panel: Extraer de video -->
+  <section class="panel" id="panel-extraer">
+    <p class="panel-desc">Sube un video (MP4, MOV, MKV, AVI, WEBM...) y descarga solo el audio.</p>
+
+    <div class="dropzone" data-target="extraer">
+      <span class="material-symbols-outlined dropzone-icon">cloud_upload</span>
+      <p class="dropzone-text">Arrastra un video aquí o <span class="link">selecciona uno</span></p>
+      <input type="file" id="file-extraer" hidden accept=".mp4,.mov,.mkv,.avi,.webm,.flv,.wmv">
+    </div>
+    <div class="file-info" id="file-info-extraer" hidden>
+      <span class="material-symbols-outlined">movie</span>
+      <span class="file-name"></span>
+      <span class="file-size"></span>
+      <button class="remove-file" aria-label="Quitar archivo">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="formatos" data-group="extraer">
+      <button class="chip selected" data-formato="mp3">MP3</button>
+      <button class="chip" data-formato="wav">WAV</button>
+    </div>
+
+    <button class="btn-primary" id="btn-extraer" disabled>Extraer audio</button>
+    <div class="resultado" id="resultado-extraer"></div>
+  </section>
+
+  <!-- Panel: YouTube -->
+  <section class="panel" id="panel-youtube">
+    <p class="panel-desc">Pega el link de un video de YouTube para descargar su audio.</p>
+
+    <div class="input-url">
+      <span class="material-symbols-outlined">link</span>
+      <input type="url" id="input-youtube" placeholder="https://www.youtube.com/watch?v=...">
+    </div>
+
+    <div class="formatos" data-group="youtube">
+      <button class="chip selected" data-formato="mp3">MP3</button>
+      <button class="chip" data-formato="wav">WAV</button>
+      <button class="chip" data-formato="mp4">MP4</button>
+    </div>
+
+    <button class="btn-primary" id="btn-youtube">Descargar</button>
+    <div class="resultado" id="resultado-youtube"></div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
